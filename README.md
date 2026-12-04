@@ -1,4 +1,7 @@
-<!-- CAPA -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/capa-bancada-dark.svg">
+  <img src="docs/capa-bancada-light.svg" width="100%" alt="bancada: base de dados de uma loja de recondicionados">
+</picture>
 
 # bancada
 
