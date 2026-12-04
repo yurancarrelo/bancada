@@ -23,7 +23,7 @@ Guia de estudo: o que faz cada ficheiro, cada tabela, cada *trigger* e cada *vie
 ### Convenções
 
 - **Dinheiro em cêntimos** (`preco_cent`, `custo_cent`): inteiros não têm erros de arredondamento. `19990` são 199,90 €.
-- **Datas em texto `AAAA-MM-DD`.** O SQLite não tem tipo de data. A restrição `CHECK (data_estado IS date(data_estado))` funciona assim: a função `date()` devolve a data normalizada, ou `NULL` se o texto não for uma data válida. Se o texto for igual à sua versão normalizada, é uma data ISO válida. Usa-se `IS` em vez de `=` para que `NULL` (data ainda por preencher) também passe.
+- **Datas em texto `AAAA-MM-DD`.** O SQLite não tem tipo de data. A restrição `CHECK (data_estado IS date(data_estado))` funciona assim: a função `date()` devolve a data normalizada, ou `NULL` se o texto não for uma data. Se o texto for igual à sua versão normalizada, é uma data ISO válida (`2026-02-30` é normalizado para `2026-03-02`, logo é recusado). Usa-se `IS` em vez de `=` por causa do `NULL`: com `=`, comparar com `NULL` dá `NULL`, e um `CHECK` só falha quando o resultado é falso, por isso um texto como `'ontem'` passava. Com `IS`, a comparação dá falso e o texto é recusado.
 - **`STRICT`** no fim de cada `CREATE TABLE`: o SQLite, por omissão, deixa guardar `'abc'` numa coluna `INTEGER`. Com `STRICT`, recusa.
 - **`PRAGMA foreign_keys = ON`**: no SQLite as chaves estrangeiras vêm desligadas e ligam-se por ligação. O `db.connect()` liga-as sempre.
 
